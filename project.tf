@@ -1,7 +1,7 @@
 locals {
   projects = {
 
-    "december-project" = {
+    "december-project-santa" = {
       name          = "alakh-nonprod"
       environment   = "nonprod"
       budget_amount = 2000
