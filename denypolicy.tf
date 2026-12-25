@@ -1,0 +1,39 @@
+# ---------- Edit this part ----------
+locals {
+  deny_policies = {
+
+    "block-project-delete" = {
+      scope       = "organizations/276565985476"
+      description = "Only Alakh can delete projects"
+      denied_permissions = [
+        "cloudresourcemanager.googleapis.com/projects.delete",
+      ]
+      denied_principals = [
+        "principalSet://goog/public:all", # everyone
+      ]
+      exception_principals = [
+        "principal://goog/subject/stuu.alakh@gmail.com", # except you
+      ]
+    }
+
+  }
+}
+
+# ---------- No changes needed below ----------
+resource "google_iam_deny_policy" "this" {
+  for_each = local.deny_policies
+
+  name         = each.key
+  parent       = urlencode("cloudresourcemanager.googleapis.com/${each.value.scope}")
+  display_name = each.key
+
+  rules {
+    description = each.value.description
+
+    deny_rule {
+      denied_principals    = each.value.denied_principals
+      exception_principals = each.value.exception_principals
+      denied_permissions   = each.value.denied_permissions
+    }
+  }
+}
