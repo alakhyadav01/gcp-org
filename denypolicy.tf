@@ -16,6 +16,20 @@ locals {
       ]
     }
 
+    "block-sa-key-create" = {
+      scope       = "organizations/276565985476"
+      description = ""
+      denied_permissions = [
+        "iam.googleapis.com/serviceAccountKeys.create",
+      ]
+      denied_principals = [
+        "principalSet://goog/public:all",
+      ]
+      exception_principals = [
+        "principal://goog/subject/stuu.alakh@gmail.com",
+      ]
+    }
+
   }
 }
 
