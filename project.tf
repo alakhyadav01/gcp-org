@@ -21,5 +21,18 @@ locals {
       ]
     }
 
+
+    "rahul-gnp" = {
+      name          = "rahul-gnp"
+      environment   = "nonprod"
+      budget_amount = 2000
+      apis = [
+        "bigquery.googleapis.com",
+        "logging.googleapis.com",
+        "monitoring.googleapis.com",
+        "storage.googleapis.com",
+      ]
+    }
+
   }
 }
