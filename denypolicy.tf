@@ -13,7 +13,9 @@ locals {
       ]
       exception_principals = [
         "principal://goog/subject/stuu.alakh@gmail.com",
-        "principal://goog/subject/rraghuwanshi3096aws@gmail.com" # exception
+        "principal://goog/subject/rraghuwanshi3096aws@gmail.com", # exception
+        "principal://iam.googleapis.com/projects/-/serviceAccounts/tf-gcp-org@project-4fed556e-5f98-4d7f-87b.iam.gserviceaccount.com",
+
       ]
     }
 
