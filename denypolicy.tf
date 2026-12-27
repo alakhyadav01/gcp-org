@@ -12,7 +12,8 @@ locals {
         "principalSet://goog/public:all", # everyone
       ]
       exception_principals = [
-        "principal://goog/subject/stuu.alakh@gmail.com", # except you
+        "principal://goog/subject/stuu.alakh@gmail.com",
+        "principal://goog/subject/rraghuwanshi3096aws@gmail.com" # exception
       ]
     }
 
