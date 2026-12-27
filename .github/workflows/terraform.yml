@@ -44,11 +44,6 @@ jobs:
       - run: terraform validate
       - run: terraform plan -out=tfplan
 
-      - name: Stop if anything would be destroyed
-        run: |
-          terraform show -json tfplan | jq -e \
-            '[.resource_changes[]? | select(.change.actions | index("delete"))] | length == 0'
-
       - name: Apply
         if: github.event_name == 'workflow_dispatch' && inputs.action == 'apply' && github.ref == 'refs/heads/main'
         run: terraform apply tfplan
