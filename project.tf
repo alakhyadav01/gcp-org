@@ -10,7 +10,7 @@ locals {
         "storage.googleapis.com",
       ]
     }
-/*
+    /*
     "december-project-santa2" = {
       name          = "rahul-nonprod"
       environment   = "nonprod"
