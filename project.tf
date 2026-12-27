@@ -10,7 +10,7 @@ locals {
         "storage.googleapis.com",
       ]
     }
-
+/*
     "december-project-santa2" = {
       name          = "rahul-nonprod"
       environment   = "nonprod"
@@ -20,7 +20,7 @@ locals {
         "storage.googleapis.com",
       ]
     }
-
+*/
 
     "rahul-gnp" = {
       name          = "rahul-gnp"
